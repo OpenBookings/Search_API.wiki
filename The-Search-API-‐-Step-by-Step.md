@@ -1,6 +1,4 @@
-# Entry for Request - server.js
-
-# Orchestrating Pipeline - search.service.ts
+## Orchestrating Pipeline
 1. Request Validation
 2. Compile Query
    > a. Find Candidates (Geo, Capacity, Hard Limits)  
@@ -10,9 +8,8 @@
 3. Rank Output
 4. Paginate Output
 
-# Request Validation - search.plan.ts
-
-## Helper Functions
+## Request Validation 
+### Helper Functions
 * Parse Date  
   > Missing check-in or check-out  
   > Validate ISO 8601  
@@ -29,11 +26,11 @@
   > Default: 5  
   > Clamp: 1–500
 
-## Build Frozen Plan
+### Build Frozen Plan
 Adding the input into the following structure;
 
 ```ts
-const plan: SearchPlan = {
+  const plan: SearchPlan = {
     input,
     checkInDate,
     checkOutDate,
