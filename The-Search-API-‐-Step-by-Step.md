@@ -33,16 +33,16 @@
 Adding the input into the following structure;
 
 ```ts
-{
-  input,
-  checkInDate,
-  checkOutDate,
-  nights,
-  guests,
-  page,
-  pageSize,
-  geo,
-  radius,
-  hasChildren,
-  options: input.filters ? { ...input.filters } : undefined,
-}
+const plan: SearchPlan = {
+    input,
+    checkInDate,
+    checkOutDate,
+    nights,
+    guests,
+    page,
+    pageSize,
+    geo,
+    radius,
+    hasChildren,
+    options: input.filters ? { ...input.filters } : undefined,
+  };
