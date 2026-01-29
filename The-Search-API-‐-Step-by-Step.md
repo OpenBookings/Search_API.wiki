@@ -1,4 +1,4 @@
-## Orchestrating Pipeline
+## 1. Orchestrating Pipeline
 1. Request Validation
 2. Compile Query
    > a. Find Candidates (Geo, Capacity, Hard Limits)  
@@ -8,7 +8,7 @@
 3. Rank Output
 4. Paginate Output
 
-## Request Validation 
+## 2. Request Validation 
 ### Helper Functions
 * Parse Date  
   > Missing check-in or check-out  
@@ -43,3 +43,6 @@ Adding the input into the following structure;
     hasChildren,
     options: input.filters ? { ...input.filters } : undefined,
   };
+
+## 3. Compile Query
+### Find Candidates
