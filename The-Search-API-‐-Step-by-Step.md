@@ -1,14 +1,14 @@
-## 1. Orchestrating Pipeline
 1. Request Validation
 2. Compile Query
    > a. Find Candidates (Geo, Capacity, Hard Limits)  
    > b. Filter Availability  
    > c. Apply Stay Rules (optional)  
    > d. Get Pricing (total, per night, currency)
-3. Rank Output
-4. Paginate Output
+3. Pricing Engine
+4. Rank Output
+5. Paginate Output
 
-## 2. Request Validation 
+## 1. Request Validation 
 ### Helper Functions
 * Parse Date  
   > Missing check-in or check-out  
@@ -44,5 +44,88 @@ Adding the input into the following structure;
     options: input.filters ? { ...input.filters } : undefined,
   };
 
-## 3. Compile Query
-### Find Candidates
+## 2. Compile Query
+### a. Find Candidates
+*PostGIS Geo Filter
+> Based on Lat, Lon & Radius, find available properties
+> Filter to 1 country
+
+* Capacity Filter
+> Check wether a property can host the guest count
+> Wether children are allowed (and how many)
+
+* Hard Limit
+> Limiting the amount of properties being returned to 1000
+> (at override, the limit is 3000)
+
+### b. Filter Availability
+* Date Check
+> Check wether the property is available between the C/I & C/O
+> (This is per room type)
+
+### c. Apply Stay Rules (optional)
+* Pet rules
+* Length-of-stay restrictions
+* Property-specific constraints
+
+### d. Get Pricing
+* Price per Night
+* Mandatory extra's (for pricing engine)
+* Optional extra's
+> Breakfast
+> Other booked amenities or services
+
+## 3. Pricing engine
+### Raw Cost
+* Receive details from DB Query
+
+### User / Market rules
+* Mandatory & Optional extra's
+> Fees calculated & added
+
+* Rounding Policy
+> Setting rules in regards to rounding
+
+### Taxes (indication) & regulator
+* VAT / Sales tax
+> Dependent on; country, property type, stay length & host type
+
+* Tourist / occupancy tax
+* Cleaning tax
+> Based on country rules
+
+### Guardrails
+* Sanity checks
+
+### Total output (Best estimate)
+``` ts
+type SearchResultItem = {
+  property_id: string
+
+  // What the user will pay for the stay itself
+  total_excl_payment_fees: number
+
+  breakdown: {
+    nights: {
+      subtotal: number
+    }
+    fees: {
+      cleaning: number
+      service: number
+      guest: number
+      other: number
+      subtotal: number
+    }
+    taxes: {
+      vat: number
+      tourist: number
+      other: number
+      subtotal: number
+    }
+
+    // explicitly unresolved
+    payment: {
+      status: "pending"
+    }
+  }
+}
