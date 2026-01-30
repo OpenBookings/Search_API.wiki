@@ -120,6 +120,7 @@ type SearchResultItem = {
       service: number
       guest: number
       other: number
+      platform: number
       subtotal: number
     }
     taxes: {
