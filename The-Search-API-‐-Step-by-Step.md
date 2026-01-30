@@ -43,6 +43,7 @@ Adding the input into the following structure;
     hasChildren,
     options: input.filters ? { ...input.filters } : undefined,
   };
+```
 
 ## 2. Compile Query
 ### a. Find Candidates
@@ -129,3 +130,4 @@ type SearchResultItem = {
     }
   }
 }
+```
