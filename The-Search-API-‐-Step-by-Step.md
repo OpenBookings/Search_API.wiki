@@ -62,8 +62,8 @@ Adding the input into the following structure;
 
 ### b. Filter Availability
 * Date Check
-> Check wether the property is available between the C/I & C/O  
-> (This is per room type)
+  > Check wether the property is available between the C/I & C/O  
+  > (This is per room type)
 
 ### c. Apply Stay Rules (optional)
 * Pet rules
