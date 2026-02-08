@@ -1,134 +1,73 @@
-# Search Query Pipeline
+# Search API Flow
+## Request Validation - Zod 
+* Long / Lat
+* Radius (Default to 5KM)
+* Check-in / Check-out 
+* (Func) Calculate Nights 
+* Adults & Children (Default to 1 Adult)
+* pageSize (Default to 24)
+* pageNumber (Default to 1)
 
-## 1. Entry Point
-- **Validate query parameters**
-
-## 2. Search Plan
-- **Pour into immutable search plan**
-
----
-
-# SQL Query Construction
-
-### 1. Candidate Stage
-- Initial candidate selection
-
-### 2. Hard Filters
-- Policy & rules:
-  - Type
-  - Radius
-  - Age
-  - Listing validity
-  - etc.
-
-### 3. Availability Filter
-- Filter by availability
-
-### 4. Soft Filters
-- User parameters:
-  - Score
-  - Rating
-  - Review score
-  - Amenities
-  - Accessibility
-  - etc.
-
-### 5. Pricing
-- Get pricing:
-  - Per night
-  - Total
-
-### 6. Ranking
-- Apply **business logic ranking**
-
-### 7. Pagination
-- Implement pagination
-
----
-# Results
-- **Return the results**
-
-
-## 1. Request Validation 
-### Helper Functions
-* Parse Date  
-  > Missing check-in or check-out  
-  > Validate ISO 8601  
-  > Ensure check-out > check-in
-
-* Parse Number  
-  > Enforce min / max  
-  > Missing or invalid → default
-
-* Parse Geo  
-  > Validate latitude / longitude
-
-* Extract Radius (KM)  
-  > Default: 5  
-  > Clamp: 1–500
-
-### Build Frozen Plan
-Adding the input into the following structure;
-
+### Pour into Immutable Search Plan
 ```ts
   const plan: SearchPlan = {
-    input,
+    geo,
+    radius,
     checkInDate,
     checkOutDate,
     nights,
-    guests,
-    page,
+    adults,
+    children,
     pageSize,
-    geo,
-    radius,
-    hasChildren,
-    options: input.filters ? { ...input.filters } : undefined,
+    pageNumber,
   };
 ```
 
-## 2. Compile Query
-### a. Find Candidates
+## Build Single SQL Query
+### 1. Candidate Stage
 * PostGIS Geo Filter
    > Based on Lat, Lon & Radius, find available properties
    > Filter to 1 country
 
-* Capacity Filter
-   > Check wether a property can host the guest count
-   > Wether children are allowed (and how many)
+* Listing validity
+   > Wether the property is active
 
-* Hard Limit
-   > Limiting the amount of properties being returned to 1000
-   > (at override, the limit is 3000)
+* Type
+   > Hotel, Apartment, Resort etc.
 
-### b. Filter Availability
+* Legal Limitations
+   > Age
+   > Origin
+
+### 2. Filter Availability
 * Date Check
   > Check whether the property is available between the C/I & C/O 
   > This is per room type 
 
-### c. Apply Stay Rules (optional)
+### 3. Soft Filtering (optional user parameters)
 * Pet rules
 * Length-of-stay restrictions
 * Property-specific constraints
 
-### d. Get Pricing
+### 4. Get Pricing
 * Price per Night
-* Mandatory extra's (for pricing engine)
+* Mandatory extra's (-> pricing engine)
 * Optional extra's
    > Breakfast
    > Other booked amenities or services
 
-## 3. Pricing engine
-### Raw Cost
-* Receive details from DB Query
+## Pricing engine
+### a. Raw Cost
+* Received details from DB Query
 
-### User / Market rules
+### b. User / Market rules
 * Mandatory & Optional extra's
    > Fees calculated & added
 
 * Rounding Policy
    > Setting rules in regards to rounding
 
-### Taxes (indication) & regulator
+### c. Taxes (indication) & regulator
 * VAT / Sales tax
    > Dependent on; country, property type, stay length & host type
 
@@ -136,7 +75,7 @@ Adding the input into the following structure;
 * Cleaning tax
    > Based on country rules
 
-### Guardrails
+### d. Guardrails
 * Sanity checks
 
 ### Total output (Best estimate)
@@ -172,3 +111,10 @@ type SearchResultItem = {
   }
 }
 ```
+
+## 5. Ranking (Business Logic)
+### Private // Obscure
+
+## 6. Pagination
+
+## 7. Return results
