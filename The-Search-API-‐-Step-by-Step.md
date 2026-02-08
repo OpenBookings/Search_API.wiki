@@ -1,12 +1,53 @@
-1. Request Validation
-2. Compile Query
-   > a. Find Candidates (Geo, Capacity, Hard Limits)  
-   > b. Filter Availability  
-   > c. Apply Stay Rules (optional)  
-   > d. Get Pricing (total, per night, currency)
-3. Pricing Engine
-4. Rank Output
-5. Paginate Output
+# Search Query Pipeline
+
+## 1. Entry Point
+- **Validate query parameters**
+
+## 2. Search Plan
+- **Pour into immutable search plan**
+
+---
+
+# SQL Query Construction
+
+### 1. Candidate Stage
+- Initial candidate selection
+
+### 2. Hard Filters
+- Policy & rules:
+  - Type
+  - Radius
+  - Age
+  - Listing validity
+  - etc.
+
+### 3. Availability Filter
+- Filter by availability
+
+### 4. Soft Filters
+- User parameters:
+  - Score
+  - Rating
+  - Review score
+  - Amenities
+  - Accessibility
+  - etc.
+
+### 5. Pricing
+- Get pricing:
+  - Per night
+  - Total
+
+### 6. Ranking
+- Apply **business logic ranking**
+
+### 7. Pagination
+- Implement pagination
+
+---
+# Results
+- **Return the results**
+
 
 ## 1. Request Validation 
 ### Helper Functions
